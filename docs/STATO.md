@@ -321,7 +321,7 @@ Noti dal lavoro fatto, da rifinire:
 - la mano chiusa legge come un blocco unico: va separata meglio nelle falangi;
 - le gambe restano lunghe per una proporzione pienamente caricaturale;
 - il primo caricamento è sceso da ~1,7 MB a 804 kB in transito, risaliti a
-  **820** con three 0.188 — 428 di modello, 211 di texture, 162 del chunk di
+  **820** con three 0.188 — 428 di modello, 211 di texture, 161 del chunk di
   three (erano 144 con la 0.169), 20 di applicazione. Il
   modello è cresciuto di 35 kB con la benedizione e le tre reazioni: ogni clip
   costa una decina di kB compressa, ed è il prezzo da mettere in conto per ogni

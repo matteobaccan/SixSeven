@@ -29,7 +29,7 @@ Il progetto è **in pausa alla 1.0.0**: tag `v1.0.0` sul commit `c265c83`,
 release pubblicata, sito in linea. Niente in sospeso — nessuna pull request
 aperta, nessun ramo di lavoro, nessuna modifica che viva solo in una sessione
 di chat. Dopo il tag c'è stata sola manutenzione, a dicembre 2026: dipendenze
-all'ultima versione (three 0.188, TypeScript 7, vite 8.3.8, Node 26 in CI),
+all'ultima versione (three 0.188, TypeScript 7, vite 8.4, Node 26 in CI),
 l'avatar reso riproducibile fra macchine e la social preview del repository.
 Il gioco non è cambiato. Tutto quello che serve per ripartire è qui dentro: se una cosa non si
 capisce dal repository, è un difetto di questi documenti, non qualcosa da
@@ -67,11 +67,11 @@ regressione e non lo sono:
   request di Renovate e Dependabot che aggiornavano il solo `vite` restavano
   rosse per l'altra. Non è un difetto del gioco: è un aggiornamento di
   dipendenze da fare tutto insieme, con la build riprovata dopo.
-  I giudici sono due e non concordano sempre: in quella occasione `npm audit`
-  accettava `vite` 8.4.6, l'ultima, mentre la scansione di GuardRails sulla
-  pull request la segnalava senza che esistesse una versione stabile
-  successiva. Per questo `package.json` ferma `vite` sulla linea 8.3 (`~8.3.7`),
-  che passava entrambi: la tilde è voluta, e si toglie quando esce la 8.5.
+  La scansione di GuardRails sulle pull request è un giudice a parte e in
+  quella occasione non si poteva accontentare: segnalava `vite` a qualunque
+  versione — la 8.4.6, ultima, come la 8.3.8 — chiedendo sempre «una
+  successiva». Quando il rimedio indicato è una versione che non esiste, il
+  suo rosso non dice niente sul codice: fa fede `npm audit`.
 - **Le action sono inchiodate alla versione maggiore** (`@v7`, `@v6`, `@v5`).
   Invecchiano con avvisi di deprecazione prima di rompersi: se un workflow
   fallisce nel passo di `checkout` o di `setup-node`, è lì che si guarda, non
