@@ -4,6 +4,8 @@
 
 ### ▶ [Gioca ora: matteobaccan.github.io/SixSeven](https://matteobaccan.github.io/SixSeven/)
 
+[![Six Seven: l'avatar fa una mossa, tu la rifai davanti alla telecamera](.github/social-preview.png)](https://matteobaccan.github.io/SixSeven/)
+
 Web app interattiva con avatar 3D: un personaggio cartoon esegue una mossa
 ispirata al meme *Six Seven* e invita il giocatore a replicarla davanti alla
 telecamera.
@@ -27,6 +29,8 @@ Resta da provare su dispositivi reali — vedi `docs/STATO.md`.
 ![licenza](https://img.shields.io/badge/licenza-MIT-blue)
 
 ## Avvio rapido
+
+Serve **Node 26**, lo stesso della CI.
 
 ```bash
 npm install
@@ -77,7 +81,8 @@ src/
   main.ts                 collante: intenti della macchina → moduli concreti
 
 tools/                    pipeline di produzione dell'avatar (non va nel bundle)
-  visual/                 verifica nel browser: inquadratura, aura, mosse, sensori
+  visual/                 verifica nel browser: inquadratura, aura, mosse, sensori;
+                          genera anche la social preview del repository
   build-avatar.ts         orchestratore: assembla ed esporta il GLB
   avatar/rig.ts           scheletro e posa di riposo
   avatar/mesh.ts          geometria del personaggio
