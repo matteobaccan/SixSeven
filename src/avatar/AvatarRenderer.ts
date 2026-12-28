@@ -14,7 +14,6 @@ import {
   type AnimationClip,
   Box3,
   CanvasTexture,
-  Clock,
   Color,
   DirectionalLight,
   Group,
@@ -29,6 +28,7 @@ import {
   SRGBColorSpace,
   type Texture,
   TextureLoader,
+  Timer,
   Vector3,
   WebGLRenderer,
   NearestFilter,
@@ -97,7 +97,7 @@ export class AvatarRenderer {
 
   private readonly renderer: WebGLRenderer;
   private readonly canvas: HTMLCanvasElement;
-  private readonly clock = new Clock();
+  private readonly timer = new Timer();
   private readonly gradient = toonGradient();
   private readonly options: Required<RendererOptions>;
   private readonly pivot = new Group();
@@ -385,10 +385,10 @@ export class AvatarRenderer {
 
   start(onFrame: (dt: number) => void): void {
     this.onFrame = onFrame;
-    this.clock.start();
+    this.timer.reset();
     const tick = (): void => {
       this.frameHandle = requestAnimationFrame(tick);
-      const dt = Math.min(this.clock.getDelta(), 0.1);
+      const dt = Math.min(this.timer.update().getDelta(), 0.1);
       this.onFrame?.(dt);
       this.lines.render(this.scene, this.camera);
     };

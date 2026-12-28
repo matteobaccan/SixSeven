@@ -38,6 +38,23 @@ const OUTPUT = resolve(
   'avatar.glb',
 );
 
+/**
+ * Colore di base con le componenti arrotondate a sei decimali.
+ *
+ * three converte l'esadecimale da sRGB a lineare con `Math.pow`, che la
+ * specifica non obbliga a essere esatto: tra versioni di Node e tra sistemi
+ * l'ultima cifra del double cambia (0.051269458367115384 contro
+ * 0.05126945836711539), finisce nel JSON del GLB e il controllo in CI che
+ * confronta il file versionato con una ricostruzione fallisce per chi rigenera
+ * da un'altra macchina. Sei decimali sono ben oltre ciò che si vede a schermo
+ * e ben prima della cifra che balla.
+ */
+function stableColor(hex: number): THREE.Color {
+  const color = new THREE.Color(hex);
+  const round = (value: number): number => Math.round(value * 1e6) / 1e6;
+  return color.setRGB(round(color.r), round(color.g), round(color.b));
+}
+
 function buildAvatar(): { mesh: THREE.SkinnedMesh; clips: THREE.AnimationClip[]; vertices: number } {
   const rig = buildRig();
   const parts = buildParts();
@@ -79,7 +96,7 @@ function buildAvatar(): { mesh: THREE.SkinnedMesh; clips: THREE.AnimationClip[];
     (key) =>
       new THREE.MeshStandardMaterial({
         name: key,
-        color: new THREE.Color(PALETTE[key]),
+        color: stableColor(PALETTE[key]),
         roughness: 0.85,
         metalness: 0,
       }),
