@@ -100,7 +100,7 @@ Misurato sulla build attuale:
 |---|---:|---:|
 | `avatar.glb` (meshopt) | 428 kB | 428 kB |
 | `face.png` (ritagliata) | 211 kB | 211 kB |
-| chunk `three` | 653 kB | 161 kB |
+| chunk `three` | 655 kB | 162 kB |
 | applicazione (JS + CSS + HTML) | 60 kB | 20 kB |
 
 Il primo caricamento è di circa **820 kB**: Pages comprime i file di testo, non
