@@ -43,7 +43,6 @@ function publicAssetHashes(dir: string): Record<string, string> {
 
 export default defineConfig({
   base: './',
-  server: { host: true },
   define: {
     __ASSET_HASHES__: JSON.stringify(publicAssetHashes(PUBLIC_DIR)),
   },
