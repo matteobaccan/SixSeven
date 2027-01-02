@@ -4,6 +4,8 @@
 
 ### ▶ [Play now: matteobaccan.github.io/SixSeven](https://matteobaccan.github.io/SixSeven/)
 
+[![Six Seven: the avatar makes a move, you copy it in front of the camera](.github/social-preview.png)](https://matteobaccan.github.io/SixSeven/)
+
 An interactive web app with a 3D avatar: a cartoon character performs a move
 inspired by the *Six Seven* meme and invites the player to copy it in front of
 the camera.
@@ -31,6 +33,8 @@ delighted. What remains is testing on real devices — see `docs/STATO.md`.
 > mean maintaining two sources of truth. This file is the English entry point.
 
 ## Quick start
+
+Requires **Node 26**, the same version CI runs.
 
 ```bash
 npm install

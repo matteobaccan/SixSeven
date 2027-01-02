@@ -100,10 +100,10 @@ Misurato sulla build attuale:
 |---|---:|---:|
 | `avatar.glb` (meshopt) | 428 kB | 428 kB |
 | `face.png` (ritagliata) | 211 kB | 211 kB |
-| chunk `three` | 579 kB | 144 kB |
-| applicazione (JS + CSS + HTML) | 58 kB | 19 kB |
+| chunk `three` | 653 kB | 161 kB |
+| applicazione (JS + CSS + HTML) | 60 kB | 20 kB |
 
-Il primo caricamento è di circa **804 kB**: Pages comprime i file di testo, non
+Il primo caricamento è di circa **820 kB**: Pages comprime i file di testo, non
 i binari, quindi GLB e PNG viaggiano come stanno sul disco. Il GLB di suo
 comprimerebbe a 136 kB, ma non è una leva che abbiamo noi.
 

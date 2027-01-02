@@ -28,11 +28,14 @@ perché quasi tutte nascono da un tentativo fallito che è ancora in cronologia.
 Il progetto è **in pausa alla 1.0.0**: tag `v1.0.0` sul commit `c265c83`,
 release pubblicata, sito in linea. Niente in sospeso — nessuna pull request
 aperta, nessun ramo di lavoro, nessuna modifica che viva solo in una sessione
-di chat. Tutto quello che serve per ripartire è qui dentro: se una cosa non si
+di chat. Dopo il tag c'è stata sola manutenzione, a dicembre 2026: dipendenze
+all'ultima versione (three 0.188, TypeScript 7, vite 8.4, Node 26 in CI),
+l'avatar reso riproducibile fra macchine e la social preview del repository.
+Il gioco non è cambiato. Tutto quello che serve per ripartire è qui dentro: se una cosa non si
 capisce dal repository, è un difetto di questi documenti, non qualcosa da
 ricordare a memoria.
 
-I primi dieci minuti, su una macchina qualunque con Node 22:
+I primi dieci minuti, su una macchina qualunque con Node 26:
 
 ```bash
 git clone https://github.com/matteobaccan/SixSeven.git
@@ -60,8 +63,15 @@ regressione e non lo sono:
 - **`npm audit --audit-level=moderate`, in CI, guarda il mondo e non il
   repository.** Una vulnerabilità pubblicata dopo l'ultimo commit rende rossa
   una CI che nessuno ha toccato. È già capitato con `vite` e `tsx`, alla prima
-  pull request. Non è un difetto del gioco: è un aggiornamento di dipendenze da
-  fare, con la build riprovata dopo.
+  pull request, e di nuovo a dicembre 2026 con `vite` e `semver`: le pull
+  request di Renovate e Dependabot che aggiornavano il solo `vite` restavano
+  rosse per l'altra. Non è un difetto del gioco: è un aggiornamento di
+  dipendenze da fare tutto insieme, con la build riprovata dopo.
+  La scansione di GuardRails sulle pull request è un giudice a parte e in
+  quella occasione non si poteva accontentare: segnalava `vite` a qualunque
+  versione — la 8.4.6, ultima, come la 8.3.8 — chiedendo sempre «una
+  successiva». Quando il rimedio indicato è una versione che non esiste, il
+  suo rosso non dice niente sul codice: fa fede `npm audit`.
 - **Le action sono inchiodate alla versione maggiore** (`@v7`, `@v6`, `@v5`).
   Invecchiano con avvisi di deprecazione prima di rompersi: se un workflow
   fallisce nel passo di `checkout` o di `setup-node`, è lì che si guarda, non
@@ -72,7 +82,11 @@ regressione e non lo sono:
   `meshoptimizer` o di `pngjs`. Si risolve rigenerando e committando
   (`npm run build:avatar`), non aggirando il controllo: quel confronto è l'unica
   cosa che tiene allineati i sorgenti dell'avatar e il binario che viene
-  servito.
+  servito. Deterministico vuol dire anche **da una macchina all'altra**: per un
+  periodo non lo è stato, perché i colori dei materiali passavano da
+  `Math.pow` e l'ultima cifra cambiava tra Linux e Windows. Ora
+  `tools/build-avatar.ts` li arrotonda; se il GLB torna a differire solo fra
+  macchine, si cerca un altro numero in virgola mobile finito nel JSON.
 
 Per gli script che aprono un browser vero serve Playwright, che di proposito non
 è una dipendenza del progetto: come si installa, e la trappola di
@@ -256,7 +270,7 @@ Conseguenze che mordono:
   rimuove la carta del viso, che dall'interno del documento glTF sembra
   inutilizzata perché il materiale glielo mette il renderer a runtime.
 
-Primo caricamento: circa **800 kB in transito**. Misurato, non stimato — il
+Primo caricamento: circa **820 kB in transito**. Misurato, non stimato — il
 dettaglio è in `docs/RILASCIO.md`. Ogni clip aggiunta al repertorio costa una
 decina di kB compressa: va messo in conto.
 
@@ -267,7 +281,7 @@ GitHub Pages. Non c'è un comando da dare, e il tag non c'entra — serve solo a
 avere un riferimento a cui tornare. Il procedimento completo, il ripristino e
 il peso effettivo sono in `docs/RILASCIO.md`.
 
-Da un'altra macchina servono solo Node 22 e un clone. Playwright e il browser
+Da un'altra macchina servono solo Node 26 e un clone. Playwright e il browser
 servono unicamente per gli script di verifica visiva, non per rilasciare.
 
 ```bash

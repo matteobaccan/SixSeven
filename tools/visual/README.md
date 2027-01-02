@@ -54,6 +54,7 @@ CHROMIUM_PATH=/percorso/a/chrome node tools/visual/smoke.mjs
 | `node tools/visual/moves.mjs` | pose chiave di ogni mossa, per vedere se si distinguono |
 | `node tools/visual/frame.mjs [clip] [secondi]` | un fotogramma a dimensione piena |
 | `node tools/visual/aura.mjs` | l'aura ai tre livelli e la schermata di fine partita |
+| `node tools/visual/social-preview.mjs` | rigenera `.github/social-preview.png` da un fotogramma del gioco; su GitHub va poi caricata a mano da Settings → Social preview |
 | `node tools/visual/motion.mjs` | rilevamento del movimento con un canvas animato al posto della telecamera |
 | `node tools/visual/audio.mjs` | che cosa sente il microfono: contesto attivo, segnale, fondo congelato nel turno del giocatore |
 

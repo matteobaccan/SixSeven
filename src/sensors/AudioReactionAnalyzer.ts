@@ -70,7 +70,7 @@ export class AudioReactionAnalyzer {
   private context: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
   private stream: MediaStream | null = null;
-  private buffer: Float32Array = new Float32Array(0);
+  private buffer: Float32Array<ArrayBuffer> = new Float32Array(0);
   private floorValue = SILENCE;
   private tracking = 0;
   private currentRms = 0;
